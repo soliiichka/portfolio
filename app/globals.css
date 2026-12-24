@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-instrument-serif), 'Times New Roman', Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Portfolio palette: paper, surface, ink, fog, line, wash */
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-fog: var(--fog);
+  --color-line: var(--line);
+  --color-wash: var(--wash);
+
+  /* Accents: lime for highlights, pastels for the about section phrases */
+  --color-accent-lime: var(--accent-lime);
+  --color-accent-sky: var(--accent-sky);
+  --color-accent-sand: var(--accent-sand);
+  --color-accent-rose: var(--accent-rose);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-mint: var(--accent-mint);
+  --color-panel: var(--panel);
+
+  /* Dopamine accents: neon lime, blush pink and the doodle sketch blue */
+  --color-neon: var(--neon);
+  --color-blush: var(--blush);
+  --color-doodle-blue: var(--doodle-blue);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #fafafa;
+  --surface: #ffffff;
+  --ink: #111111;
+  --fog: #6b6b6f;
+  --line: #e6e6e3;
+  --wash: #f1f1ef;
+
+  --accent-lime: #d9f99d;
+  --accent-sky: #cfe6ff;
+  --accent-sand: #f3e3c3;
+  --accent-rose: #f9d3df;
+  --accent-violet: #d6c8ff;
+  --accent-mint: #b2f0dd;
+  --panel: #f4f4f5;
+
+  --neon: #d4ff00;
+  --blush: #ff9ec7;
+  --doodle-blue: #6cc0ff;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--wash);
+  --secondary-foreground: var(--ink);
+  --muted: var(--wash);
+  --muted-foreground: var(--fog);
+  --accent: var(--wash);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: #a3a3a3;
+  --radius: 0.75rem;
+
+  /* Used by the sticky case stack to clear the floating navigation capsule */
+  --stack-top: 86px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --stack-top: 94px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.18em] text-fog;
+  }
+
+  .dot-grid {
+    background-color: var(--paper);
+    background-image: radial-gradient(#d4d4d8 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+}
+
+@keyframes doodle-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.doodle-drift {
+  animation: doodle-drift var(--drift-duration, 8s) ease-in-out var(--drift-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-drift {
+    animation: none;
+  }
+}

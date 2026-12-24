@@ -43,6 +43,11 @@ export const metadata: Metadata = {
     title,
     description,
   },
+    icons: {
+    icon: '/images/portrait.png',
+    apple: '/images/portrait.png',
+  },
+
 }
 
 export const viewport: Viewport = {

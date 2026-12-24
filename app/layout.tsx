@@ -17,9 +17,9 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 })
 
-const title = 'Olga Ko — Product Designer'
+const title = 'Ольга Макеич - продуктовый дизайнер'
 const description =
-  'Портфолио Ольги Ко — продуктового дизайнера из Тбилиси. Кейсы OrbIT и Banco Plata, концепты, обо мне и контакты для сотрудничества.'
+  'Портфолио Ольги Макеич — продуктового дизайнера. Кейсы, концепты, обо мне и контакты для сотрудничества.'
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??

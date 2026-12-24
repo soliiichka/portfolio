@@ -18,9 +18,7 @@ const instrumentSerif = Instrument_Serif({
 })
 
 const title = 'Ольга Макеич - продуктовый дизайнер'
-const description =
-  'Портфолио Ольги Макеич — продуктового дизайнера. Кейсы, концепты, обо мне и контакты для сотрудничества.'
-
+const description = ''
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
